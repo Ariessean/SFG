@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Gate - Sentinel Federal Consulting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        sentinel: {
+                            navy: '#1A2942',
+                            blue: '#2B4A7A',
+                            red: '#9B2C2C',
+                            light: '#F8FAFC',
+                            gray: '#E2E8F0'
+                        }
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
+                        'glass-hover': '0 8px 32px 0 rgba(31, 38, 135, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1A2942;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #1A2942 0%, #2B4A7A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen relative overflow-x-hidden selection:bg-sentinel-blue selection:text-white flex flex-col">
+
+    <!-- Ambient Background Gradients -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-100/40 blur-3xl"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-slate-200/50 blur-3xl"></div>
+    </div>
+
+    <!-- Sticky Floating Control Bar Header -->
+    <header id="header" class="fixed top-4 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
+        <div class="glass-panel w-full max-w-5xl rounded-2xl px-6 py-3 flex items-center justify-between pointer-events-auto transition-all duration-300">
+            <!-- Left Aligned Logo -->
+            <a href="index.html" style="text-decoration:none;display:flex;align-items:center"><img src="logo.png" alt="Sentinel Federal Group" style="height:38px;width:auto;display:block"></a>
+
+            <!-- Minimal Navigation -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+                <a href="system.html" class="hover:text-sentinel-blue transition-colors flex items-center gap-2 relative group">
+                    <i class="fa-solid fa-terminal text-[10px]"></i> System
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sentinel-blue transition-all group-hover:w-full"></span>
+                </a>
+                <a href="capabilities.html" class="hover:text-sentinel-blue transition-colors flex items-center gap-2 relative group">
+                    <i class="fa-solid fa-layer-group text-[10px]"></i> Capabilities
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sentinel-blue transition-all group-hover:w-full"></span>
+                </a>
+                <a href="process.html" class="hover:text-sentinel-blue transition-colors flex items-center gap-2 relative group">
+                    <i class="fa-solid fa-diagram-project text-[10px]"></i> Process
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sentinel-blue transition-all group-hover:w-full"></span>
+                </a>
+            </nav>
+
+            <!-- Access CTA -->
+            <div class="flex items-center gap-3">
+                <button class="hidden md:flex items-center justify-center gap-2 text-sm font-medium text-sentinel-navy hover:text-sentinel-blue transition-colors px-3 py-1.5">
+                    <i class="fa-regular fa-user text-[12px]"></i> Login
+                </button>
+                <button class="bg-sentinel-red hover:bg-red-800 text-white text-sm font-medium px-4 py-2 rounded-lg transition-all shadow-sm hover:shadow flex items-center gap-2">
+                    Access <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </button>
+                <!-- Mobile Menu Toggle -->
+                <button class="md:hidden text-slate-600 p-2">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-grow flex items-center justify-center px-4 pt-32 pb-20 w-full h-[800px]">
+        
+        <div class="w-full max-w-md animate-float" style="animation-duration: 8s;">
+            <!-- System Status Indicator -->
+            <div class="flex justify-center mb-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-medium text-slate-600 shadow-sm">
+                    <i class="fa-solid fa-lock text-slate-400"></i>
+                    Secure Access Required
+                </div>
+            </div>
+
+            <!-- Access Gate Card -->
+            <div id="access-gate-card" class="glass-panel rounded-2xl p-8 shadow-xl border border-white/60 relative overflow-hidden">
+                
+                <!-- Decorative Top Border -->
+                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-sentinel-navy via-sentinel-blue to-sentinel-navy"></div>
+
+                <div class="text-center mb-8">
+                    <h1 class="text-2xl font-bold text-sentinel-navy tracking-tight mb-2">Request System Access</h1>
+                    <p class="text-sm text-slate-500">Enter your credentials to unlock full platform capabilities and intelligence.</p>
+                </div>
+
+                <form id="access-form" class="space-y-5">
+                    <!-- Email Input -->
+                    <div class="space-y-1.5">
+                        <label for="email" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Work Email</label>
+                        <div class="relative group">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa-regular fa-envelope text-slate-400 group-focus-within:text-sentinel-blue transition-colors"></i>
+                            </div>
+                            <input type="email" id="email" name="email" required placeholder="name@agency.gov or company.com" 
+                                class="w-full pl-9 pr-3 py-2.5 bg-white/80 border border-slate-200 rounded-lg text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sentinel-blue/20 focus:border-sentinel-blue transition-all shadow-inner">
+                            <!-- Inline Validation Success (hidden by default) -->
+                            <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none hidden">
+                                <i class="fa-solid fa-check-circle text-green-500 text-sm"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Company Input -->
+                    <div class="space-y-1.5">
+                        <label for="company" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Organization</label>
+                        <div class="relative group">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa-regular fa-building text-slate-400 group-focus-within:text-sentinel-blue transition-colors"></i>
+                            </div>
+                            <input type="text" id="company" name="company" required placeholder="Sentinel Federal Consulting" value="Sentinel Federal Consulting" 
+                                class="w-full pl-9 pr-3 py-2.5 bg-white/80 border border-slate-200 rounded-lg text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sentinel-blue/20 focus:border-sentinel-blue transition-all shadow-inner">
+                        </div>
+                    </div>
+
+                    
+                    <!-- Password Input -->
+                    <div class="space-y-1.5">
+                        <label for="password" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Password</label>
+                        <div class="relative group">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa-solid fa-lock text-slate-400 group-focus-within:text-sentinel-blue transition-colors"></i>
+                            </div>
+                            <input type="password" id="password" name="password" required placeholder="Enter your password"
+                                class="w-full pl-9 pr-3 py-2.5 bg-white/80 border border-slate-200 rounded-lg text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sentinel-blue/20 focus:border-sentinel-blue transition-all shadow-inner">
+                        </div>
+                    </div>
+
+                    <!-- Compliance Line -->
+                    <div class="flex items-start gap-2 bg-slate-50/50 p-3 rounded-md border border-slate-100 mt-2">
+                        <i class="fa-solid fa-shield-check text-sentinel-blue text-xs mt-0.5"></i>
+                        <p class="text-[10px] text-slate-500 leading-tight">
+                            By requesting access, you agree to our strict data compliance standards. Sentinel utilizes DoD-grade encryption for all inquiries.
+                        </p>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="pt-4 flex flex-col gap-3">
+                        <button type="submit" class="w-full bg-sentinel-navy hover:bg-sentinel-blue text-white font-medium py-2.5 rounded-lg transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 text-sm">
+                            Request Access <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </button>
+                        
+                        <button type="button" class="w-full bg-transparent border border-slate-300 hover:bg-slate-50 text-slate-600 font-medium py-2 rounded-lg transition-colors flex items-center justify-center gap-2 text-xs">
+                            <a href="index.html" style="text-decoration:none;color:inherit">Continue Browsing (Limited)</a>
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+
+            <!-- Trust Badges (Minimal) -->
+            <div class="flex justify-center gap-4 mt-6 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+                <i class="fa-brands fa-aws text-2xl text-slate-500"></i>
+                <i class="fa-solid fa-server text-xl text-slate-500"></i>
+                <i class="fa-solid fa-lock text-xl text-slate-500"></i>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer id="footer" class="w-full py-6 border-t border-slate-200/50 bg-white/50 backdrop-blur-md mt-auto">
+        <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <a href="index.html"><img src="logo.png" alt="Sentinel Federal Group" style="height:28px;width:auto;opacity:0.6;transition:opacity 0.2s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.6"></a>
+                <span class="text-slate-400 text-xs">&copy; 2026 Sentinel Federal Group. All rights reserved.</span>
+            </div>
+            <div class="flex items-center gap-4 text-xs font-medium text-slate-500">
+                <a href="legal.html#privacy" class="hover:text-sentinel-navy transition-colors">Privacy</a>
+                <a href="legal.html#terms" class="hover:text-sentinel-navy transition-colors">Terms</a>
+                <a href="legal.html#compliance" class="hover:text-sentinel-navy transition-colors">Compliance</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="sentinel-motion.js"></script>
+
+<script>
+  document.getElementById('access-form').addEventListener('submit', async function(e) {
+    e.preventDefault()
+    const btn = this.querySelector('[type=submit]')
+    const email = document.getElementById('email').value
+    const password = document.getElementById('password').value
+
+    btn.disabled = true
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-[10px]"></i> Verifying...'
+
+    try {
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      })
+      const data = await res.json()
+      if (data.success) {
+        window.location.href = data.redirect
+      } else {
+        btn.disabled = false
+        btn.innerHTML = 'Request Access <i class="fa-solid fa-arrow-right text-[10px]"></i>'
+        alert(data.error || 'Access denied.')
+      }
+    } catch {
+      btn.disabled = false
+      btn.innerHTML = 'Request Access <i class="fa-solid fa-arrow-right text-[10px]"></i>'
+      alert('Server unreachable. Please try again.')
+    }
+  })
+</script>
+
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal & Compliance - Sentinel Federal Consulting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        sentinel: {
+                            navy: '#1A2942',
+                            blue: '#2B4A7A',
+                            red: '#9B2C2C',
+                            light: '#F8FAFC',
+                            gray: '#E2E8F0'
+                        }
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
+                        'glass-hover': '0 8px 32px 0 rgba(31, 38, 135, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1A2942;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+
+        /* Typography for legal dense text */
+        .prose-legal {
+            font-size: 0.8125rem; /* 13px */
+            line-height: 1.6;
+            color: #334155; /* slate-700 */
+        }
+        .prose-legal h3 {
+            font-size: 0.875rem; /* 14px */
+            font-weight: 700;
+            color: #1A2942;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .prose-legal p {
+            margin-bottom: 1rem;
+        }
+        .prose-legal ul {
+            list-style-type: disc;
+            padding-left: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        .prose-legal li {
+            margin-bottom: 0.25rem;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen relative overflow-x-hidden selection:bg-sentinel-blue selection:text-white flex flex-col">
+
+    <!-- Ambient Background Gradients -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute top-[10%] left-[20%] w-[30%] h-[30%] rounded-full bg-blue-100/30 blur-3xl"></div>
+        <div class="absolute bottom-[20%] right-[10%] w-[40%] h-[40%] rounded-full bg-slate-200/40 blur-3xl"></div>
+    </div>
+
+    <!-- Sticky Floating Control Bar Header -->
+    <header id="header" class="fixed top-4 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
+        <div class="glass-panel w-full max-w-5xl rounded-2xl px-6 py-3 flex items-center justify-between pointer-events-auto transition-all duration-300">
+            <!-- Left Aligned Logo -->
+            <a href="index.html" style="text-decoration:none;display:flex;align-items:center"><img src="logo.png" alt="Sentinel Federal Group" style="height:38px;width:auto;display:block"></a>
+
+            <!-- Minimal Navigation -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+                <a href="dashboard.html" class="hover:text-sentinel-blue transition-colors flex items-center gap-2 relative group">
+                    <i class="fa-solid fa-desktop text-[10px]"></i> Dashboard
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sentinel-blue transition-all group-hover:w-full"></span>
+                </a>
+                <a href="capabilities.html" class="hover:text-sentinel-blue transition-colors flex items-center gap-2 relative group">
+                    <i class="fa-solid fa-layer-group text-[10px]"></i> Capabilities
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sentinel-blue transition-all group-hover:w-full"></span>
+                </a>
+                <a href="system.html" class="hover:text-sentinel-blue transition-colors flex items-center gap-2 relative group">
+                    <i class="fa-solid fa-terminal text-[10px]"></i> System
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sentinel-blue transition-all group-hover:w-full"></span>
+                </a>
+                <a href="process.html" class="hover:text-sentinel-blue transition-colors flex items-center gap-2 relative group">
+                    <i class="fa-solid fa-diagram-project text-[10px]"></i> Process
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sentinel-blue transition-all group-hover:w-full"></span>
+                </a>
+                <a href="access.html" class="hover:text-sentinel-blue transition-colors flex items-center gap-2 relative group">
+                    <i class="fa-solid fa-key text-[10px]"></i> Access
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sentinel-blue transition-all group-hover:w-full"></span>
+                </a>
+                <a href="about.html" class="hover:text-sentinel-blue transition-colors flex items-center gap-2 relative group">
+                    <i class="fa-solid fa-shield-check text-[10px]"></i> About
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sentinel-blue transition-all group-hover:w-full"></span>
+                </a>
+            </nav>
+
+            <!-- Access CTA -->
+            <div class="flex items-center gap-3">
+                <a href="/sam-tester.html" class="hidden md:flex items-center justify-center gap-2 text-sm font-medium text-sentinel-navy hover:text-sentinel-blue transition-colors px-3 py-1.5">
+                    <i class="fa-solid fa-flask text-[12px]"></i> API Tester
+                </a>
+                <a href="sam-tester.html" id="api-tester-btn" class="bg-sentinel-navy hover:bg-sentinel-blue text-white text-sm font-medium px-4 py-2 rounded-lg transition-all shadow-sm hover:shadow flex items-center gap-2" style="text-decoration:none">
+                    <i class="fa-solid fa-flask text-[11px]"></i> API Tester
+                </a>
+                <button class="md:hidden text-slate-600 p-2">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-grow flex flex-col items-center px-4 pt-32 pb-20 w-full max-w-4xl mx-auto gap-8">
+        
+        <!-- Header Section -->
+        <div class="w-full text-center flex flex-col items-center gap-3 mb-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-sentinel-blue text-[10px] font-bold uppercase tracking-widest">
+                <i class="fa-solid fa-scale-balanced"></i> Regulatory & Compliance Hub
+            </div>
+            <h1 class="text-2xl md:text-3xl font-bold text-sentinel-navy tracking-tight">Legal Protocols</h1>
+        </div>
+
+        <!-- Main Layout: Sidebar + Content -->
+        <div class="w-full grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            
+            <!-- Left Sidebar Navigation (Spans 3 cols) -->
+            <aside class="md:col-span-3 flex flex-col gap-2 sticky top-24 z-20">
+                <!-- Mobile Tabs (visible only on small screens) -->
+                <div class="md:hidden flex overflow-x-auto pb-2 gap-2 snap-x hide-scrollbar">
+                    <button class="snap-start shrink-0 px-4 py-2 bg-sentinel-navy text-white text-xs font-semibold rounded-lg shadow-sm">Privacy Policy</button>
+                    <button class="snap-start shrink-0 px-4 py-2 bg-white text-slate-600 border border-slate-200 text-xs font-semibold rounded-lg hover:bg-slate-50">Terms of Service</button>
+                    <button class="snap-start shrink-0 px-4 py-2 bg-white text-slate-600 border border-slate-200 text-xs font-semibold rounded-lg hover:bg-slate-50">Compliance Matrix</button>
+                    <button class="snap-start shrink-0 px-4 py-2 bg-white text-slate-600 border border-slate-200 text-xs font-semibold rounded-lg hover:bg-slate-50">Data Processing</button>
+                </div>
+
+                <!-- Desktop Sidebar (hidden on mobile) -->
+                <nav class="hidden md:flex flex-col gap-1 glass-panel p-2 rounded-xl">
+                    <a href="#privacy" class="px-3 py-2.5 bg-sentinel-navy/5 text-sentinel-blue rounded-lg text-xs font-bold border-l-2 border-sentinel-blue flex items-center justify-between group">
+                        <span>Privacy Policy</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-100"></i>
+                    </a>
+                    <a href="#terms" class="px-3 py-2.5 text-slate-600 rounded-lg text-xs font-medium border-l-2 border-transparent hover:bg-slate-50 hover:text-sentinel-navy flex items-center justify-between group transition-colors">
+                        <span>Terms of Service</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </a>
+                    <a href="#compliance" class="px-3 py-2.5 text-slate-600 rounded-lg text-xs font-medium border-l-2 border-transparent hover:bg-slate-50 hover:text-sentinel-navy flex items-center justify-between group transition-colors">
+                        <span>Compliance Matrix</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </a>
+                    <a href="#dpa" class="px-3 py-2.5 text-slate-600 rounded-lg text-xs font-medium border-l-2 border-transparent hover:bg-slate-50 hover:text-sentinel-navy flex items-center justify-between group transition-colors">
+                        <span>Data Processing</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </a>
+                    <a href="#security" class="px-3 py-2.5 text-slate-600 rounded-lg text-xs font-medium border-l-2 border-transparent hover:bg-slate-50 hover:text-sentinel-navy flex items-center justify-between group transition-colors">
+                        <span>Security Posture</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </a>
+                </nav>
+
+                <div class="hidden md:block mt-4 glass-panel p-4 rounded-xl border border-slate-200/50">
+                    <div class="text-[10px] uppercase font-bold text-slate-500 mb-2 tracking-wider">Document Info</div>
+                    <div class="text-xs text-slate-700 mb-1 flex justify-between"><span>Version:</span> <span class="font-mono font-medium text-sentinel-navy">v2.4.1</span></div>
+                    <div class="text-xs text-slate-700 mb-3 flex justify-between"><span>Updated:</span> <span class="font-mono font-medium text-sentinel-navy">Oct 12, 2025</span></div>
+                    <button class="w-full py-2 bg-white border border-slate-200 rounded text-xs font-medium text-sentinel-navy hover:bg-slate-50 transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-download"></i> Download PDF
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Content Area (Spans 9 cols) -->
+            <div class="md:col-span-9">
+                <div class="glass-panel rounded-2xl p-6 md:p-8 bg-white/90">
+                    
+                    <div class="border-b border-slate-200 pb-4 mb-6">
+                        <h2 class="text-lg font-bold text-sentinel-navy">Privacy Policy & Data Handling Directive</h2>
+                        <p class="text-xs text-slate-500 mt-1 font-mono">Effective Date: October 12, 2025 | Document Ref: SFC-LEG-041A</p>
+                    </div>
+
+                    <div class="prose-legal max-w-none">
+                        <p>This Privacy Policy outlines the operational procedures and protocols established by Sentinel Federal Consulting ("Sentinel", "we", "our", or "the System") regarding the collection, processing, encryption, and disposition of data interacting with our infrastructure.</p>
+
+                        <h3>1. Information Collection Architecture</h3>
+                        <p>The System is engineered to collect minimal required data to execute federal contracting intelligence operations. Data vectors include:</p>
+                        <ul>
+                            <li><strong>Identity Metrics:</strong> Name, agency/corporate affiliation, clearance level (if voluntarily provided), and contact coordinates.</li>
+                            <li><strong>System Telemetry:</strong> IP addresses, cryptographic handshake logs, interaction timestamps, and module utilization rates.</li>
+                            <li><strong>Contractual Inputs:</strong> RFPs, SOWs, and proprietary capability statements uploaded into the secure enclave for analysis.</li>
+                        </ul>
+
+                        <h3>2. Data Processing & AI Utilization</h3>
+                        <p>Sentinel employs advanced Natural Language Processing (NLP) and machine learning algorithms to parse federal documents. <strong>Crucially:</strong> Client-provided proprietary data is sandboxed. It is <em>never</em> used to train foundational models outside of the client's specific isolated tenant environment.</p>
+
+                        <div class="bg-slate-50 border-l-2 border-sentinel-blue p-3 my-4 rounded-r-md">
+                            <span class="block text-[10px] font-bold text-sentinel-blue uppercase mb-1">Security Note</span>
+                            All data processed via the Proposal Generation System is transient in memory and committed to encrypted at-rest storage using AES-256 standards immediately upon generation.
+                        </div>
+
+                        <h3>3. Federal Compliance & Sovereignty</h3>
+                        <p>In adherence to government contracting standards, all data ingested by Sentinel Federal Consulting is subject to strict data sovereignty controls:</p>
+                        <ul>
+                            <li>100% of data is stored on servers physically located within the continental United States (CONUS).</li>
+                            <li>Infrastructure is maintained exclusively by US Persons (USP).</li>
+                            <li>System architecture aligns with NIST SP 800-171 controls and is actively progressing toward FedRAMP High authorization.</li>
+                        </ul>
+
+                        <h3>4. Third-Party Data Transmission</h3>
+                        <p>Sentinel operates a zero-trust architecture regarding external APIs. We do not sell, rent, or unauthorizedly distribute data to commercial entities. Transmission only occurs:</p>
+                        <ul>
+                            <li>When explicitly directed by the user to interface with SAM.gov or other authorized federal portals.</li>
+                            <li>To compliant, US-based infrastructure providers (e.g., AWS GovCloud) operating under strict Business Associate Agreements (BAAs) or equivalent secure contracts.</li>
+                        </ul>
+
+                        <h3>5. Retention and Destruction Protocols</h3>
+                        <p>Data lifecycle management is strictly enforced. Upon termination of service or explicit user request, all client-specific data is cryptographically shredded. System logs are retained for 365 days solely for security auditing and compliance verification, after which they are permanently purged.</p>
+
+                        <h3>6. User Rights & Access Controls</h3>
+                        <p>Authorized personnel may request an audit log of their data interactions, export their proprietary inputs, or initiate a deletion protocol by contacting the Security Operations Center (SOC) at compliance@sentinelfederal.com.</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer id="footer" class="w-full py-6 border-t border-slate-200/50 bg-white/50 backdrop-blur-md mt-auto z-20">
+        <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <a href="index.html"><img src="logo.png" alt="Sentinel Federal Group" style="height:28px;width:auto;opacity:0.6;transition:opacity 0.2s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.6"></a>
+                <span class="text-slate-400 text-xs">&copy; 2026 Sentinel Federal Group. All rights reserved.</span>
+            </div>
+            <div class="flex items-center gap-4 text-xs font-medium text-slate-500">
+                <a href="legal.html#privacy" class="text-sentinel-navy font-semibold transition-colors">Privacy</a>
+                <a href="legal.html#terms" class="hover:text-sentinel-navy transition-colors">Terms</a>
+                <a href="legal.html#compliance" class="hover:text-sentinel-navy transition-colors">Compliance</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="sentinel-motion.js"></script>
+</body>
+</html>

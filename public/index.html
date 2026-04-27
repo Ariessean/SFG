@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome / Landing - Sentinel Federal Consulting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        sentinel: {
+                            navy: '#1A2942',
+                            blue: '#2B4A7A',
+                            red: '#9B2C2C',
+                            light: '#F8FAFC',
+                            gray: '#E2E8F0'
+                        }
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
+                        'glass-hover': '0 8px 32px 0 rgba(31, 38, 135, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1A2942;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #1A2942 0%, #2B4A7A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Hide scrollbar for a cleaner system look */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen relative overflow-x-hidden selection:bg-sentinel-blue selection:text-white">
+
+    <!-- Ambient Background Gradients -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-100/40 blur-3xl"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-slate-200/50 blur-3xl"></div>
+    </div>
+
+    <!-- Sticky Floating Control Bar Header -->
+    <header id="header" class="fixed top-4 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
+        <div class="glass-panel w-full max-w-5xl rounded-2xl px-6 py-3 flex items-center justify-between pointer-events-auto transition-all duration-300">
+            <!-- Left Aligned Logo -->
+            <a href="index.html" style="text-decoration:none;display:flex;align-items:center"><img src="logo.png" alt="Sentinel Federal Group" style="height:38px;width:auto;display:block"></a>
+
+            <!-- Minimal Navigation -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+                <a href="system.html" class="hover:text-sentinel-blue transition-colors flex items-center gap-2 relative group">
+                    <i class="fa-solid fa-terminal text-[10px]"></i> System
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sentinel-blue transition-all group-hover:w-full"></span>
+                </a>
+                <a href="capabilities.html" class="hover:text-sentinel-blue transition-colors flex items-center gap-2 relative group">
+                    <i class="fa-solid fa-layer-group text-[10px]"></i> Capabilities
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sentinel-blue transition-all group-hover:w-full"></span>
+                </a>
+                <a href="process.html" class="hover:text-sentinel-blue transition-colors flex items-center gap-2 relative group">
+                    <i class="fa-solid fa-diagram-project text-[10px]"></i> Process
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sentinel-blue transition-all group-hover:w-full"></span>
+                </a>
+            </nav>
+
+            <!-- Access CTA -->
+            <div class="flex items-center gap-3">
+                <button class="hidden md:flex items-center justify-center gap-2 text-sm font-medium text-sentinel-navy hover:text-sentinel-blue transition-colors px-3 py-1.5">
+                    <i class="fa-regular fa-user text-[12px]"></i> Login
+                </button>
+                <button class="bg-sentinel-red hover:bg-red-800 text-white text-sm font-medium px-4 py-2 rounded-lg transition-all shadow-sm hover:shadow flex items-center gap-2">
+                    Access <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </button>
+                <!-- Mobile Menu Toggle -->
+                <button class="md:hidden text-slate-600 p-2">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 pt-32 pb-20 flex flex-col items-center w-full px-4">
+        
+        <!-- Primary Interface (Hero Replacement) -->
+        <section id="primary-interface" class="w-full max-w-4xl flex flex-col items-center text-center mb-16">
+            
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-xs font-medium text-sentinel-blue mb-6">
+                <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                System Online v2.4.1
+            </div>
+
+            <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-sentinel-navy mb-4 max-w-2xl">
+                AI-Powered Government <br> Contracting Intelligence
+            </h1>
+            
+            <p class="text-slate-500 text-sm md:text-base max-w-xl mb-10">
+                Identify, analyze, and secure federal contracts with advanced algorithmic precision.
+            </p>
+
+            <!-- High-Density AI Search/Input -->
+            <div class="w-full max-w-2xl relative group">
+                <div class="absolute -inset-1 bg-gradient-to-r from-blue-100 via-slate-100 to-blue-100 rounded-xl blur opacity-50 group-hover:opacity-75 transition duration-500"></div>
+                <div class="relative glass-panel rounded-xl p-2 flex items-center shadow-lg">
+                    <div class="pl-4 pr-2 text-slate-400">
+                        <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                    </div>
+                    <input type="text" placeholder="Search SAM.gov opportunities, analyze RFPs, or query compliance..." 
+                           class="w-full bg-transparent border-none outline-none text-slate-700 placeholder-slate-400 py-3 px-2 text-sm md:text-base">
+                    <button class="bg-sentinel-navy hover:bg-sentinel-blue text-white rounded-lg px-6 py-3 text-sm font-medium transition-colors flex items-center gap-2 whitespace-nowrap ml-2">
+                        Analyze <i class="fa-solid fa-microchip"></i>
+                    </button>
+                </div>
+                
+                <!-- Quick Prompts -->
+                <div class="flex flex-wrap justify-center gap-2 mt-4">
+                    <button class="text-xs bg-white/50 border border-slate-200 hover:border-slate-300 text-slate-600 px-3 py-1.5 rounded-md transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-bolt text-amber-500"></i> Latest DoD Solicitations
+                    </button>
+                    <button class="text-xs bg-white/50 border border-slate-200 hover:border-slate-300 text-slate-600 px-3 py-1.5 rounded-md transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-file-contract text-blue-500"></i> Draft Proposal Outline
+                    </button>
+                    <button class="text-xs bg-white/50 border border-slate-200 hover:border-slate-300 text-slate-600 px-3 py-1.5 rounded-md transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-shield-check text-green-500"></i> Compliance Check
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Metric Strip (Tight Grid) -->
+        <section id="metric-strip" class="w-full max-w-5xl mb-20">
+            <div class="glass-panel rounded-2xl p-6 relative overflow-hidden">
+                <!-- Subtle background grid -->
+                <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(#1A2942 1px, transparent 1px); background-size: 20px 20px;"></div>
+                
+                <div class="relative grid grid-cols-2 md:grid-cols-4 gap-6 divide-x divide-slate-200/50">
+                    <div class="flex flex-col items-center justify-center text-center px-4">
+                        <span class="text-3xl font-bold text-sentinel-navy mb-1 tracking-tight">432K+</span>
+                        <span class="text-xs text-slate-500 uppercase tracking-wider font-medium">Contracts Scanned</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center text-center px-4">
+                        <span class="text-3xl font-bold text-sentinel-navy mb-1 tracking-tight">15.2K</span>
+                        <span class="text-xs text-slate-500 uppercase tracking-wider font-medium">Opportunities Found</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center text-center px-4">
+                        <span class="text-3xl font-bold text-sentinel-navy mb-1 tracking-tight">$985M</span>
+                        <span class="text-xs text-slate-500 uppercase tracking-wider font-medium">Pipeline Value</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center text-center px-4">
+                        <span class="text-3xl font-bold text-sentinel-navy mb-1 tracking-tight">92%</span>
+                        <span class="text-xs text-slate-500 uppercase tracking-wider font-medium">Success Rate</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modular Overview Cards (Capabilities) -->
+        <section id="capability-modules" class="w-full max-w-5xl mb-20">
+            <div class="flex items-center justify-between mb-8 px-2">
+                <h2 class="text-lg font-semibold text-sentinel-navy flex items-center gap-2">
+                    <i class="fa-solid fa-cubes text-sentinel-blue"></i> Core System Modules
+                </h2>
+                <a href="#" class="text-sm font-medium text-sentinel-blue hover:text-sentinel-navy transition-colors flex items-center gap-1">
+                    View All Modules <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Module 1 -->
+                <div class="glass-panel rounded-2xl p-6 flex flex-col group hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-sentinel-blue">
+                            <i class="fa-solid fa-radar"></i>
+                        </div>
+                        <h3 class="font-semibold text-sentinel-navy leading-tight">Contract<br>Intelligence</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-6 flex-grow">Autonomous scanning of SAM.gov and state databases to identify high-probability opportunities matching your profile.</p>
+                    
+                    <!-- Micro UI Preview -->
+                    <div class="bg-slate-50/50 rounded-lg border border-slate-200/50 p-3 mb-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-[10px] font-medium text-slate-500">Live Scan Status</span>
+                            <span class="text-[10px] text-green-600 bg-green-50 px-1.5 py-0.5 rounded">Active</span>
+                        </div>
+                        <div class="h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-sentinel-blue w-[75%] rounded-full"></div>
+                        </div>
+                    </div>
+
+                    <button class="w-full py-2.5 rounded-lg border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-colors flex items-center justify-center gap-2">
+                        Initialize Scan <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                </div>
+
+                <!-- Module 2 -->
+                <div class="glass-panel rounded-2xl p-6 flex flex-col group hover:-translate-y-1 transition-all duration-300 border-t-2 border-t-sentinel-blue">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-sentinel-blue">
+                            <i class="fa-solid fa-file-signature"></i>
+                        </div>
+                        <h3 class="font-semibold text-sentinel-navy leading-tight">Proposal<br>Generation</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-6 flex-grow">AI-assisted drafting, compliance alignment, and structuring for federal RFPs and RFQs.</p>
+                    
+                    <!-- Micro UI Preview -->
+                    <div class="bg-slate-50/50 rounded-lg border border-slate-200/50 p-3 mb-4">
+                        <div class="flex items-center gap-2 mb-2 text-[10px] text-slate-600">
+                            <i class="fa-regular fa-file-lines"></i> Executive Summary
+                        </div>
+                        <div class="flex items-center gap-2 mb-2 text-[10px] text-slate-600">
+                            <i class="fa-regular fa-file-lines"></i> Past Performance
+                        </div>
+                        <div class="flex items-center gap-2 text-[10px] text-slate-400">
+                            <i class="fa-solid fa-spinner fa-spin"></i> Generating SOW...
+                        </div>
+                    </div>
+
+                    <button class="w-full py-2.5 rounded-lg bg-sentinel-navy text-white text-sm font-medium hover:bg-sentinel-blue transition-colors flex items-center justify-center gap-2 shadow-sm">
+                        Generate Draft <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                </div>
+
+                <!-- Module 3 -->
+                <div class="glass-panel rounded-2xl p-6 flex flex-col group hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-sentinel-blue">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                        </div>
+                        <h3 class="font-semibold text-sentinel-navy leading-tight">Compliance &<br>Execution</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-6 flex-grow">Automated form generation, audit preparation, and fulfillment network integration.</p>
+                    
+                    <!-- Micro UI Preview -->
+                    <div class="bg-slate-50/50 rounded-lg border border-slate-200/50 p-3 mb-4">
+                         <div class="flex justify-between items-center mb-2 text-[10px]">
+                            <span class="text-slate-600">SF 1409 Form</span>
+                            <i class="fa-solid fa-check text-green-500"></i>
+                        </div>
+                        <div class="flex justify-between items-center mb-2 text-[10px]">
+                            <span class="text-slate-600">Subcontracting Plan</span>
+                            <i class="fa-solid fa-check text-green-500"></i>
+                        </div>
+                         <div class="flex justify-between items-center text-[10px]">
+                            <span class="text-slate-600">CMMC Verification</span>
+                            <i class="fa-solid fa-circle-exclamation text-amber-500"></i>
+                        </div>
+                    </div>
+
+                    <button class="w-full py-2.5 rounded-lg border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-colors flex items-center justify-center gap-2">
+                        Review Forms <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- System Flow Visual -->
+        <section id="system-flow" class="w-full max-w-4xl mb-20">
+            <div class="flex items-center justify-center gap-2 md:gap-6 text-xs md:text-sm font-medium text-slate-500">
+                <div class="flex items-center gap-2 text-sentinel-blue">
+                    <i class="fa-solid fa-crosshairs"></i> Scan
+                </div>
+                <i class="fa-solid fa-arrow-right-long text-slate-300"></i>
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-microchip"></i> Analyze
+                </div>
+                <i class="fa-solid fa-arrow-right-long text-slate-300"></i>
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-layer-group"></i> Structure
+                </div>
+                <i class="fa-solid fa-arrow-right-long text-slate-300"></i>
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i> Submit
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer id="footer" class="w-full py-8 border-t border-slate-200/50 bg-white/50 backdrop-blur-md">
+        <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <a href="index.html"><img src="logo.png" alt="Sentinel Federal Group" style="height:28px;width:auto;opacity:0.6;transition:opacity 0.2s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.6"></a>
+                <span class="text-slate-400 text-xs">&copy; 2026 Sentinel Federal Group. All rights reserved.</span>
+            </div>
+            <div class="flex items-center gap-4 text-xs font-medium text-slate-500">
+                <a href="legal.html#privacy" class="hover:text-sentinel-navy transition-colors">Privacy</a>
+                <a href="legal.html#terms" class="hover:text-sentinel-navy transition-colors">Terms</a>
+                <a href="legal.html#compliance" class="hover:text-sentinel-navy transition-colors">Compliance</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="sentinel-motion.js"></script>
+</body>
+</html>

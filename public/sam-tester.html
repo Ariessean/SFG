@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAM.gov API Tester</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --accent: #00d4ff;
+    --accent2: #0066cc;
+    --green: #00e676;
+    --red: #ff3d57;
+    --yellow: #ffd740;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--surface);
+  }
+
+  .logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+  }
+
+  .header-title {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .status-badge {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--yellow);
+    color: var(--yellow);
+  }
+
+  .main {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    flex: 1;
+    height: calc(100vh - 57px);
+  }
+
+  .sidebar {
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    padding: 14px 18px 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .endpoint-list {
+    list-style: none;
+  }
+
+  .endpoint-item {
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .endpoint-item:hover { background: var(--surface2); }
+  .endpoint-item.active { background: var(--surface2); border-left: 2px solid var(--accent); }
+
+  .endpoint-inner {
+    padding: 12px 18px;
+  }
+
+  .method-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-right: 8px;
+  }
+
+  .method-get { background: rgba(0,230,118,0.15); color: var(--green); }
+
+  .endpoint-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .endpoint-desc {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  .endpoint-url {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent2);
+    margin-top: 5px;
+    word-break: break-all;
+  }
+
+  .right-panel {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .request-bar {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .request-bar h2 {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .request-bar p {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .url-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .method-box {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--green);
+    background: rgba(0,230,118,0.1);
+    border: 1px solid rgba(0,230,118,0.3);
+    border-radius: 4px;
+    padding: 8px 12px;
+    white-space: nowrap;
+  }
+
+  .url-input {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .url-input:focus { border-color: var(--accent); }
+
+  .send-btn {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 20px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+
+  .send-btn:hover { opacity: 0.85; }
+  .send-btn:active { transform: scale(0.97); }
+  .send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .params-section {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .params-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .params-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .param-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .param-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  .param-input, .param-select {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .param-input:focus, .param-select:focus { border-color: var(--accent); }
+  .param-select option { background: var(--surface); }
+
+  .api-key-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+    margin-top: 8px;
+  }
+
+  .api-key-row .param-field { flex: 1; }
+
+  .key-note {
+    font-size: 10px;
+    color: var(--yellow);
+    font-family: var(--mono);
+    padding-bottom: 6px;
+  }
+
+  .response-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .response-header {
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+  }
+
+  .response-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+
+  .status-pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 20px;
+  }
+
+  .status-ok { background: rgba(0,230,118,0.15); color: var(--green); }
+  .status-err { background: rgba(255,61,87,0.15); color: var(--red); }
+
+  .timing {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-left: auto;
+  }
+
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .tab {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 9px 16px;
+    cursor: pointer;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s;
+  }
+
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .tab-content {
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .tab-pane { display: none; height: 100%; }
+  .tab-pane.active { display: block; height: 100%; }
+
+  .json-viewer {
+    padding: 16px 20px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-break: break-all;
+    color: var(--text);
+  }
+
+  .json-key { color: #7dd3fc; }
+  .json-str { color: #86efac; }
+  .json-num { color: #fca5a5; }
+  .json-bool { color: var(--yellow); }
+  .json-null { color: var(--muted); }
+
+  .placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 12px;
+    color: var(--muted);
+  }
+
+  .placeholder-icon {
+    font-size: 32px;
+    opacity: 0.4;
+  }
+
+  .placeholder-text {
+    font-family: var(--mono);
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.8;
+  }
+
+  .spinner {
+    width: 20px; height: 20px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── Back button ── */
+  .back-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent);
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border: 1px solid rgba(0,212,255,0.3);
+    border-radius: 6px;
+    transition: background 0.15s, border-color 0.15s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .back-btn:hover { background: rgba(0,212,255,0.08); border-color: var(--accent); }
+
+  .header-divider {
+    width: 1px;
+    height: 24px;
+    background: var(--border);
+    flex-shrink: 0;
+  }
+
+  .header-logo {
+    height: 32px;
+    width: auto;
+    opacity: 1;
+    flex-shrink: 0;
+  }
+
+  .header-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  /* ── Mobile sidebar toggle button ── */
+  .sidebar-toggle {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 7px 12px;
+    cursor: pointer;
+    margin: 10px 12px;
+    width: calc(100% - 24px);
+    transition: background 0.15s;
+  }
+  .sidebar-toggle:hover { background: var(--border); }
+
+  /* ── Mobile endpoint drawer ── */
+  .sidebar-drawer {
+    display: none;
+    flex-direction: column;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.35s cubic-bezier(0.23,1,0.32,1);
+  }
+  .sidebar-drawer.open { max-height: 400px; overflow-y: auto; }
+
+  /* ── Responsive breakpoints ── */
+  @media (max-width: 768px) {
+    header {
+      padding: 12px 14px;
+      gap: 10px;
+    }
+    .back-label { display: none; }
+    .back-btn { padding: 5px 8px; }
+    .cage-badge { display: none; }
+    .header-logo { height: 26px; }
+
+    .main {
+      display: flex;
+      flex-direction: column;
+      height: auto;
+      min-height: calc(100vh - 57px);
+    }
+
+    .sidebar { display: none; }  /* replaced by drawer */
+
+    .sidebar-toggle { display: flex; }
+
+    .sidebar-drawer { display: flex; }
+
+    .right-panel {
+      flex: 1;
+      min-height: 0;
+    }
+
+    .request-bar { padding: 12px 14px; }
+
+    .url-row {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .url-input { min-width: 0; flex: 1 1 100%; order: 2; }
+    .method-box { order: 1; }
+    .send-btn { order: 3; width: 100%; }
+
+    .params-grid { grid-template-columns: 1fr; }
+
+    .api-key-row { flex-direction: column; align-items: stretch; }
+    .key-note { padding-bottom: 0; }
+
+    .pc-stats { grid-template-columns: repeat(2, 1fr); }
+
+    .summary-cards { grid-template-columns: 1fr 1fr; }
+
+    .response-header { flex-wrap: wrap; gap: 8px; }
+    .timing { margin-left: 0; width: 100%; }
+
+    .tabs { overflow-x: auto; }
+    .tab { white-space: nowrap; }
+
+    .json-viewer { font-size: 11px; }
+  }
+
+  @media (max-width: 420px) {
+    .pc-stats { grid-template-columns: 1fr 1fr; }
+    .summary-cards { grid-template-columns: 1fr; }
+    .summary-card-value { font-size: 15px; }
+  }
+
+
+  .error-box {
+    margin: 16px 20px;
+    padding: 12px 16px;
+    background: rgba(255,61,87,0.1);
+    border: 1px solid rgba(255,61,87,0.3);
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--red);
+    line-height: 1.6;
+  }
+
+  .cors-note {
+    margin: 16px 20px;
+    padding: 12px 16px;
+    background: rgba(255,215,64,0.08);
+    border: 1px solid rgba(255,215,64,0.3);
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--yellow);
+    line-height: 1.7;
+  }
+
+  .cors-note strong { display: block; margin-bottom: 4px; }
+
+  .summary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+    padding: 16px 20px;
+  }
+
+  .summary-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px;
+  }
+
+  .summary-card-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+
+  .summary-card-value {
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .summary-card-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .result-list {
+    padding: 0 20px 20px;
+  }
+
+  .result-item {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  .result-item-header {
+    padding: 10px 14px;
+    background: var(--surface2);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .result-item-title {
+    font-size: 13px;
+    font-weight: 600;
+    flex: 1;
+  }
+
+  .result-item-meta {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .result-item-body {
+    padding: 12px 14px;
+    display: none;
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+
+  .result-item-body.open { display: block; }
+  .result-item-body strong { color: var(--text); }
+
+  .chevron { transition: transform 0.2s; }
+  .chevron.open { transform: rotate(180deg); }
+
+  /* ── Pretty Cards ── */
+  .pc-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .pc-stat {
+    background: var(--surface);
+    padding: 14px 18px;
+    text-align: center;
+  }
+  .pc-stat-val {
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+  .pc-stat-lbl {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .pc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 12px;
+    padding: 16px;
+  }
+  .opp-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative;
+  }
+  .opp-card:hover { border-color: #2a3f5f; background: var(--surface2); }
+  .opp-card.expanded { border-color: var(--accent); }
+  .opp-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .opp-card-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+  .opp-badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+  .opp-deadline {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .opp-deadline.ok     { background: rgba(0,212,255,0.1);  color: var(--accent); }
+  .opp-deadline.soon   { background: rgba(255,215,64,0.15); color: var(--yellow); }
+  .opp-deadline.urgent { background: rgba(255,61,87,0.15);  color: var(--red); animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+  .opp-card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.45;
+    margin-bottom: 6px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .opp-card.expanded .opp-card-title { -webkit-line-clamp: unset; }
+  .opp-card-agency {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .opp-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+  }
+  .opp-card-body {
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .opp-card-body.open { display: block; }
+  .opp-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+    margin-bottom: 10px;
+  }
+  .opp-detail-lbl {
+    display: block;
+    font-family: var(--mono);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .opp-detail-val {
+    font-size: 12px;
+    color: var(--text);
+  }
+  .opp-detail-val.mono-small { font-family: var(--mono); font-size: 10px; }
+  .text-red    { color: var(--red) !important; }
+  .text-yellow { color: var(--yellow) !important; }
+  .opp-poc {
+    margin-top: 10px;
+    padding: 10px;
+    background: var(--bg);
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+  .opp-poc-inner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--text);
+  }
+  .opp-email {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 11px;
+  }
+  .opp-email:hover { text-decoration: underline; }
+  .opp-link-btn {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 6px 14px;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.3);
+    border-radius: 4px;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 11px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .opp-link-btn:hover { background: rgba(0,212,255,0.2); }
+
+
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="dashboard.html" class="back-btn" title="Back to dashboard">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8.5 2.5L4 7L8.5 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="back-label">Dashboard</span>
+  </a>
+  <div class="header-divider"></div>
+  <img src="logo-dark.png" alt="Sentinel Federal Group" class="header-logo">
+  <div class="header-right">
+    <span class="status-badge" id="proxyBadge">⏳ Checking proxy…</span>
+    <span class="status-badge cage-badge">⏳ Awaiting CAGE ID</span>
+  </div>
+</header>
+
+<!-- Mobile endpoint drawer -->
+<button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  <span id="sidebarToggleLabel">Show Endpoints</span>
+</button>
+<div class="sidebar-drawer" id="sidebarDrawer">
+  <div class="section-label">Endpoints</div>
+  <ul class="endpoint-list" id="endpointListMobile"></ul>
+</div>
+
+<div class="main">
+  <!-- Desktop Sidebar -->
+  <div class="sidebar">
+    <div class="section-label">Endpoints</div>
+    <ul class="endpoint-list" id="endpointList"></ul>
+  </div>
+
+  <!-- Right Panel -->
+  <div class="right-panel">
+    <div class="request-bar">
+      <div>
+        <h2 id="endpointTitle">Select an endpoint</h2>
+        <p id="endpointDesc" style="margin-top:4px">Choose from the list on the left to get started.</p>
+      </div>
+      <div class="url-row">
+        <div class="method-box">GET</div>
+        <input class="url-input" id="urlInput" type="text" placeholder="Select an endpoint to populate URL..." readonly>
+        <button class="send-btn" id="sendBtn" onclick="sendRequest()">Send →</button>
+      </div>
+      <div class="params-section" id="paramsSection" style="padding:0;border:none;background:none;">
+        <div class="params-title">Query Parameters</div>
+        <div class="params-grid" id="paramsGrid"></div>
+        <div class="api-key-row">
+          <div class="param-field" style="flex:1">
+            <span class="param-label">api_key (optional until CAGE approved)</span>
+            <input class="param-input" id="apiKey" type="text" placeholder="Paste your API key here when ready">
+          </div>
+          <span class="key-note">⚠ Public rate limit applies without key</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="response-area">
+      <div class="response-header">
+        <span class="response-label">Response</span>
+        <span id="statusPill"></span>
+        <span class="timing" id="timingLabel"></span>
+      </div>
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab('pretty', this)">Pretty</div>
+        <div class="tab" onclick="switchTab('raw', this)">Raw JSON</div>
+        <div class="tab" onclick="switchTab('summary', this)">Summary</div>
+      </div>
+      <div class="tab-content">
+        <div class="tab-pane active" id="tab-pretty">
+          <div class="placeholder" id="placeholder">
+            <div class="placeholder-icon">⬡</div>
+            <div class="placeholder-text">Select an endpoint and hit Send<br>to see the response here.</div>
+          </div>
+          <div id="prettyOutput" style="display:none"></div>
+        </div>
+        <div class="tab-pane" id="tab-raw">
+          <div class="json-viewer" id="rawOutput"></div>
+        </div>
+        <div class="tab-pane" id="tab-summary">
+          <div id="summaryOutput"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const BASE = "https://api.sam.gov";
+const PROXY = "/proxy";
+
+// Check if proxy is running
+let proxyAvailable = false;
+async function checkProxy() {
+  try {
+    const r = await fetch('/api/health', { signal: AbortSignal.timeout(2000) });
+    proxyAvailable = r.ok;
+  } catch { proxyAvailable = false; }
+  const badge = document.getElementById('proxyBadge');
+  if (proxyAvailable) {
+    badge.textContent = '🟢 Proxy Live';
+    badge.style.borderColor = 'var(--green)';
+    badge.style.color = 'var(--green)';
+  } else {
+    badge.textContent = '🔴 Proxy Offline';
+    badge.style.borderColor = 'var(--red)';
+    badge.style.color = 'var(--red)';
+  }
+}
+checkProxy();
+setInterval(checkProxy, 5000);
+
+const ENDPOINTS = [
+  {
+    id: "opportunities-search",
+    name: "Search Opportunities",
+    category: "Contracts",
+    desc: "Search active contract opportunities by keyword, agency, NAICS code, or date range.",
+    url: `${BASE}/opportunities/v2/search`,
+    params: [
+      { key: "q", label: "Keyword / Search Term", default: "construction", type: "text" },
+      { key: "limit", label: "Limit (max 1000)", default: "10", type: "text" },
+      { key: "offset", label: "Offset (pagination)", default: "0", type: "text" },
+      { key: "postedFrom", label: "Posted From (MM/DD/YYYY)", default: "01/01/2024", type: "text" },
+      { key: "postedTo", label: "Posted To (MM/DD/YYYY)", default: "12/31/2025", type: "text" },
+      { key: "ptype", label: "Notice Type", default: "", type: "select",
+        options: [
+          {v:"", l:"Any"},
+          {v:"o", l:"Solicitation"},
+          {v:"p", l:"Pre-solicitation"},
+          {v:"r", l:"Sources Sought"},
+          {v:"a", l:"Award Notice"},
+          {v:"s", l:"Special Notice"},
+        ]
+      },
+      { key: "ncode", label: "NAICS Code", default: "", type: "text" },
+      { key: "deptname", label: "Department Name", default: "", type: "text" },
+    ],
+    summarize: (data) => summarizeOpportunities(data),
+  },
+  {
+    id: "opportunities-id",
+    name: "Get Opportunity by ID",
+    category: "Contracts",
+    desc: "Retrieve a specific contract opportunity using its Notice ID.",
+    url: `${BASE}/opportunities/v2/search`,
+    params: [
+      { key: "noticeid", label: "Notice ID", default: "", type: "text", placeholder: "e.g. abc123" },
+    ],
+    summarize: (data) => summarizeOpportunities(data),
+  },
+  {
+    id: "entity-search",
+    name: "Entity / Vendor Search",
+    category: "Entities",
+    desc: "Search registered entities (vendors, contractors) by name, CAGE, UEI, or NAICS. Requires API key for full data.",
+    url: `${BASE}/entity-information/v3/entities`,
+    params: [
+      { key: "q", label: "Legal Business Name (partial ok)", default: "", type: "text" },
+      { key: "ueiSAM", label: "UEI SAM Number", default: "", type: "text" },
+      { key: "cageCode", label: "CAGE Code", default: "", type: "text" },
+      { key: "primaryNaics", label: "Primary NAICS Code", default: "", type: "text" },
+      { key: "stateOrProvinceOfPlaceOfPerformance", label: "State", default: "", type: "text" },
+      { key: "registrationStatus", label: "Registration Status", default: "A", type: "select",
+        options: [
+          {v:"A", l:"Active"},
+          {v:"E", l:"Expired"},
+          {v:"", l:"Any"},
+        ]
+      },
+      { key: "limit", label: "Limit", default: "10", type: "text" },
+    ],
+    summarize: (data) => summarizeEntities(data),
+  },
+  {
+    id: "exclusions",
+    name: "Exclusions Search",
+    category: "Compliance",
+    desc: "Check if an entity is excluded from federal contracting (debarred, suspended, etc.).",
+    url: `${BASE}/exclusions/v1/exclusions`,
+    params: [
+      { key: "q", label: "Name or Keyword", default: "", type: "text" },
+      { key: "cageCode", label: "CAGE Code", default: "", type: "text" },
+      { key: "ueiSAM", label: "UEI SAM", default: "", type: "text" },
+      { key: "excludingAgencyCode", label: "Excluding Agency Code", default: "", type: "text" },
+      { key: "limit", label: "Limit", default: "10", type: "text" },
+    ],
+    summarize: (data) => summarizeExclusions(data),
+  },
+  {
+    id: "federal-hierarchy",
+    name: "Federal Hierarchy",
+    category: "Reference",
+    desc: "Browse the hierarchy of federal agencies and sub-agencies for filtering opportunities.",
+    url: `${BASE}/federalorganizations/v1/orgs`,
+    params: [
+      { key: "q", label: "Agency Name", default: "Department of Defense", type: "text" },
+      { key: "level", label: "Org Level", default: "1", type: "select",
+        options: [
+          {v:"1", l:"Department"},
+          {v:"2", l:"Sub-tier Agency"},
+          {v:"3", l:"Office"},
+        ]
+      },
+      { key: "limit", label: "Limit", default: "20", type: "text" },
+    ],
+    summarize: (data) => summarizeGeneric(data),
+  },
+];
+
+let activeEndpoint = null;
+let activeTab = 'pretty';
+
+// Build sidebar (desktop + mobile drawer)
+const list = document.getElementById('endpointList');
+const mobileList = document.getElementById('endpointListMobile');
+const categories = [...new Set(ENDPOINTS.map(e => e.category))];
+categories.forEach(cat => {
+  [list, mobileList].forEach(target => {
+    const header = document.createElement('li');
+    header.innerHTML = `<div class="section-label" style="border-top:1px solid var(--border)">${cat}</div>`;
+    target.appendChild(header);
+  });
+  ENDPOINTS.filter(e => e.category === cat).forEach(ep => {
+    [list, mobileList].forEach(target => {
+      const li = document.createElement('li');
+      li.className = 'endpoint-item';
+      li.dataset.id = ep.id;
+      li.innerHTML = `
+        <div class="endpoint-inner">
+          <div><span class="method-tag method-get">GET</span><span class="endpoint-name">${ep.name}</span></div>
+          <div class="endpoint-desc">${ep.desc}</div>
+          <div class="endpoint-url">${ep.url.replace('https://api.sam.gov','')}</div>
+        </div>`;
+      li.onclick = () => {
+        selectEndpoint(ep.id);
+        // close drawer on mobile after selection
+        const drawer = document.getElementById('sidebarDrawer');
+        if (drawer && drawer.classList.contains('open')) toggleSidebar();
+      };
+      target.appendChild(li);
+    });
+  });
+});
+
+function selectEndpoint(id) {
+  activeEndpoint = ENDPOINTS.find(e => e.id === id);
+  document.querySelectorAll('.endpoint-item').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll(`[data-id="${id}"]`).forEach(el => el.classList.add('active'));
+  document.getElementById('endpointTitle').textContent = activeEndpoint.name;
+  document.getElementById('endpointDesc').textContent = activeEndpoint.desc;
+  buildUrl();
+  buildParams();
+  clearResponse();
+}
+
+function buildParams() {
+  const grid = document.getElementById('paramsGrid');
+  grid.innerHTML = '';
+  activeEndpoint.params.forEach(p => {
+    const div = document.createElement('div');
+    div.className = 'param-field';
+    let input;
+    if (p.type === 'select') {
+      input = `<select class="param-select" id="p_${p.key}" onchange="buildUrl()">
+        ${p.options.map(o => `<option value="${o.v}" ${o.v === p.default ? 'selected' : ''}>${o.l}</option>`).join('')}
+      </select>`;
+    } else {
+      input = `<input class="param-input" id="p_${p.key}" type="text" value="${p.default||''}" placeholder="${p.placeholder||''}" oninput="buildUrl()">`;
+    }
+    div.innerHTML = `<span class="param-label">${p.label}</span>${input}`;
+    grid.appendChild(div);
+  });
+  buildUrl();
+}
+
+function buildUrl() {
+  if (!activeEndpoint) return;
+  const url = new URL(activeEndpoint.url);
+  const apiKey = document.getElementById('apiKey').value.trim();
+  if (apiKey) url.searchParams.set('api_key', apiKey);
+  activeEndpoint.params.forEach(p => {
+    const el = document.getElementById(`p_${p.key}`);
+    if (el && el.value.trim()) url.searchParams.set(p.key, el.value.trim());
+  });
+  document.getElementById('urlInput').value = url.toString();
+}
+
+document.getElementById('apiKey').addEventListener('input', buildUrl);
+
+async function sendRequest() {
+  if (!activeEndpoint) return;
+  buildUrl();
+  const samUrl = document.getElementById('urlInput').value;
+  const btn = document.getElementById('sendBtn');
+  btn.disabled = true;
+  btn.textContent = '…';
+  clearResponse(true);
+
+  // Route through proxy if available, otherwise try direct
+  const fetchUrl = proxyAvailable
+    ? `${PROXY}?url=${encodeURIComponent(samUrl)}`
+    : samUrl;
+
+  const start = Date.now();
+  try {
+    const resp = await fetch(fetchUrl, { headers: { 'Accept': 'application/json' } });
+    const url = samUrl; // keep url var for error messages below
+    const elapsed = Date.now() - start;
+    const text = await resp.text();
+    let data;
+    try { data = JSON.parse(text); } catch { data = null; }
+
+    const pill = document.getElementById('statusPill');
+    pill.textContent = `${resp.status} ${resp.statusText}`;
+    pill.className = 'status-pill ' + (resp.ok ? 'status-ok' : 'status-err');
+    document.getElementById('timingLabel').textContent = `${elapsed}ms`;
+
+    document.getElementById('placeholder').style.display = 'none';
+    document.getElementById('prettyOutput').style.display = 'block';
+
+    // Pretty
+    if (data) {
+      document.getElementById('prettyOutput').innerHTML = renderPretty(data);
+    } else {
+      document.getElementById('prettyOutput').innerHTML = `<div class="error-box">Non-JSON response:\n\n${escHtml(text)}</div>`;
+    }
+
+    // Raw
+    document.getElementById('rawOutput').innerHTML = syntaxHighlight(data ? JSON.stringify(data, null, 2) : text);
+
+    // Summary
+    if (data && activeEndpoint.summarize) {
+      document.getElementById('summaryOutput').innerHTML = activeEndpoint.summarize(data);
+    } else {
+      document.getElementById('summaryOutput').innerHTML = `<div class="placeholder"><div class="placeholder-text">No summary available for this response.</div></div>`;
+    }
+
+    if (!resp.ok) {
+      document.getElementById('prettyOutput').innerHTML = `
+        <div class="error-box">HTTP ${resp.status}: ${resp.statusText}\n\n${data ? JSON.stringify(data, null, 2) : text}</div>
+        <div class="cors-note"><strong>⚠ Common reasons for failure:</strong>
+        • No API key – SAM.gov requires a key for most endpoints. Register at sam.gov/profile.<br>
+        • Rate limited – Public access is heavily throttled.<br>
+        • CORS – Some endpoints block direct browser requests. Use a proxy or server-side code.<br>
+        • Missing CAGE ID – Entity endpoints need registration approval.</div>`;
+    }
+
+  } catch (err) {
+    document.getElementById('statusPill').textContent = 'Network Error';
+    document.getElementById('statusPill').className = 'status-pill status-err';
+    document.getElementById('placeholder').style.display = 'none';
+    document.getElementById('prettyOutput').style.display = 'block';
+    document.getElementById('prettyOutput').innerHTML = `
+      <div class="error-box">Network error: ${err.message}</div>
+      <div class="cors-note"><strong>⚠ CORS / Network Block</strong><br>
+      SAM.gov's API blocks direct browser requests (CORS). This is normal for API testing tools.<br><br>
+      To test successfully:<br>
+      • Use <strong>Postman</strong> or <strong>curl</strong> from your terminal<br>
+      • Build a small server-side proxy (Node.js / Python)<br>
+      • Use the SAM.gov API Sandbox: open.gsa.gov/api/sam<br><br>
+      This UI shows you the correct URLs and parameters to copy into those tools.</div>`;
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Send →';
+}
+
+function clearResponse(loading = false) {
+  document.getElementById('statusPill').textContent = '';
+  document.getElementById('statusPill').className = 'status-pill';
+  document.getElementById('timingLabel').textContent = '';
+  document.getElementById('prettyOutput').style.display = 'none';
+  document.getElementById('prettyOutput').innerHTML = '';
+  document.getElementById('rawOutput').innerHTML = '';
+  document.getElementById('summaryOutput').innerHTML = '';
+  const ph = document.getElementById('placeholder');
+  ph.style.display = 'flex';
+  if (loading) {
+    ph.innerHTML = `<div class="spinner"></div><div class="placeholder-text" style="font-family:var(--mono);font-size:12px;color:var(--muted)">Sending request…</div>`;
+  } else {
+    ph.innerHTML = `<div class="placeholder-icon">⬡</div><div class="placeholder-text">Select an endpoint and hit Send<br>to see the response here.</div>`;
+  }
+}
+
+function switchTab(name, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById(`tab-${name}`).classList.add('active');
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function syntaxHighlight(json) {
+  return escHtml(json).replace(
+    /("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g,
+    match => {
+      let cls = 'json-num';
+      if (/^"/.test(match)) cls = /:$/.test(match) ? 'json-key' : 'json-str';
+      else if (/true|false/.test(match)) cls = 'json-bool';
+      else if (/null/.test(match)) cls = 'json-null';
+      return `<span class="${cls}">${match}</span>`;
+    }
+  );
+}
+
+function renderPretty(data) {
+  // Opportunities
+  if (data.opportunitiesData) return renderOpportunityCards(data);
+  // Entities
+  if (data.entityData) return renderEntityCards(data);
+  // Exclusions
+  if (data.exclusionData) return renderExclusionCards(data);
+  // Fallback to JSON
+  return `<div class="json-viewer">${syntaxHighlight(JSON.stringify(data, null, 2))}</div>`;
+}
+
+const SET_ASIDE_COLORS = {
+  'SBA':      '#3b82f6', 'SDVOSBC': '#8b5cf6', '8A': '#f59e0b',
+  'WOSB':     '#ec4899', 'EDWOSB':  '#ec4899', 'HZC': '#10b981',
+  'NONE':     '#475569', '':        '#475569',
+};
+const TYPE_COLORS = {
+  'Solicitation': '#00d4ff', 'Presolicitation': '#f59e0b',
+  'Sources Sought': '#a78bfa', 'Combined Synopsis/Solicitation': '#34d399',
+  'Award Notice': '#fb923c', 'Special Notice': '#f472b6',
+};
+
+function daysUntil(dateStr) {
+  if (!dateStr) return null;
+  const diff = new Date(dateStr) - new Date();
+  return Math.ceil(diff / 86400000);
+}
+
+function fmtDate(dateStr) {
+  if (!dateStr) return '—';
+  const d = new Date(dateStr);
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+function renderOpportunityCards(data) {
+  const total = data.totalRecords || 0;
+  const items = data.opportunitiesData || [];
+  const agencyCounts = {};
+  items.forEach(i => {
+    const top = (i.fullParentPathName || '').split('.')[0] || 'Unknown';
+    agencyCounts[top] = (agencyCounts[top] || 0) + 1;
+  });
+  const topAgency = Object.entries(agencyCounts).sort((a,b) => b[1]-a[1])[0]?.[0] || '—';
+
+  let html = `<div class="pc-stats">
+    <div class="pc-stat"><div class="pc-stat-val">${total.toLocaleString()}</div><div class="pc-stat-lbl">Total Matches</div></div>
+    <div class="pc-stat"><div class="pc-stat-val">${items.length}</div><div class="pc-stat-lbl">Showing</div></div>
+    <div class="pc-stat"><div class="pc-stat-val" style="font-size:13px">${escHtml(topAgency.substring(0,22))}</div><div class="pc-stat-lbl">Top Agency</div></div>
+    <div class="pc-stat"><div class="pc-stat-val">${items.filter(i=>i.typeOfSetAside && i.typeOfSetAside!=='NONE').length}</div><div class="pc-stat-lbl">Set-Aside</div></div>
+  </div>
+  <div class="pc-grid">`;
+
+  items.forEach((item, idx) => {
+    const type = item.type || 'Unknown';
+    const typeColor = TYPE_COLORS[type] || '#94a3b8';
+    const setAside = item.typeOfSetAside || 'NONE';
+    const setAsideColor = SET_ASIDE_COLORS[setAside] || '#475569';
+    const setAsideLabel = item.typeOfSetAsideDescription || 'No Set Aside';
+    const deadline = item.responseDeadLine;
+    const days = daysUntil(deadline);
+    const urgency = days !== null ? (days <= 3 ? 'urgent' : days <= 7 ? 'soon' : 'ok') : 'ok';
+    const agency = (item.fullParentPathName || '').split('.').slice(0,2).join(' › ');
+    const location = item.placeOfPerformance
+      ? [item.placeOfPerformance.city?.name, item.placeOfPerformance.state?.name].filter(Boolean).join(', ') || item.placeOfPerformance.country?.name || '—'
+      : '—';
+    const poc = item.pointOfContact?.[0];
+
+    html += `
+    <div class="opp-card" onclick="toggleCard('oc_${idx}', this)">
+      <div class="opp-card-top">
+        <div class="opp-card-badges">
+          <span class="opp-badge" style="background:${typeColor}22;color:${typeColor};border-color:${typeColor}44">${escHtml(type)}</span>
+          <span class="opp-badge" style="background:${setAsideColor}22;color:${setAsideColor};border-color:${setAsideColor}44">${escHtml(setAside === 'NONE' ? 'Full & Open' : setAside)}</span>
+        </div>
+        ${days !== null ? `<span class="opp-deadline ${urgency}">${days <= 0 ? 'Closed' : days + 'd left'}</span>` : ''}
+      </div>
+      <div class="opp-card-title">${escHtml(item.title || item.solicitationNumber || 'Untitled')}</div>
+      <div class="opp-card-agency">🏛 ${escHtml(agency || '—')}</div>
+      <div class="opp-card-meta">
+        <span>📍 ${escHtml(location)}</span>
+        <span>📅 Posted ${escHtml(fmtDate(item.postedDate))}</span>
+        ${item.naicsCode ? `<span>🏷 NAICS ${escHtml(item.naicsCode)}</span>` : ''}
+      </div>
+      <div class="opp-card-body" id="oc_${idx}">
+        <div class="opp-detail-grid">
+          <div><span class="opp-detail-lbl">Solicitation #</span><span class="opp-detail-val">${escHtml(item.solicitationNumber || '—')}</span></div>
+          <div><span class="opp-detail-lbl">Notice ID</span><span class="opp-detail-val mono-small">${escHtml((item.noticeId||'').substring(0,16)+'…')}</span></div>
+          <div><span class="opp-detail-lbl">Response Deadline</span><span class="opp-detail-val ${urgency === 'urgent' ? 'text-red' : urgency === 'soon' ? 'text-yellow' : ''}">${escHtml(fmtDate(deadline))}${days !== null ? ` (${days}d)` : ''}</span></div>
+          <div><span class="opp-detail-lbl">Archive Date</span><span class="opp-detail-val">${escHtml(fmtDate(item.archiveDate))}</span></div>
+          <div><span class="opp-detail-lbl">Set-Aside</span><span class="opp-detail-val">${escHtml(setAsideLabel)}</span></div>
+          <div><span class="opp-detail-lbl">Org Type</span><span class="opp-detail-val">${escHtml(item.organizationType || '—')}</span></div>
+        </div>
+        ${poc ? `<div class="opp-poc">
+          <span class="opp-detail-lbl">Point of Contact</span>
+          <div class="opp-poc-inner">
+            <span>👤 ${escHtml(poc.fullName || '—')}</span>
+            ${poc.email ? `<a href="mailto:${escHtml(poc.email)}" onclick="event.stopPropagation()" class="opp-email">✉ ${escHtml(poc.email)}</a>` : ''}
+          </div>
+        </div>` : ''}
+        ${item.uiLink ? `<a href="${escHtml(item.uiLink)}" target="_blank" onclick="event.stopPropagation()" class="opp-link-btn">View on SAM.gov ↗</a>` : ''}
+      </div>
+    </div>`;
+  });
+
+  html += '</div>';
+  if (!items.length) html += `<div class="placeholder"><div class="placeholder-text">No results. Try adjusting your parameters.</div></div>`;
+  return html;
+}
+
+function renderEntityCards(data) {
+  const items = data.entityData || [];
+  let html = `<div class="pc-stats">
+    <div class="pc-stat"><div class="pc-stat-val">${(data.totalRecords||0).toLocaleString()}</div><div class="pc-stat-lbl">Total Matches</div></div>
+    <div class="pc-stat"><div class="pc-stat-val">${items.length}</div><div class="pc-stat-lbl">Showing</div></div>
+  </div><div class="pc-grid">`;
+  items.forEach((item, idx) => {
+    const reg = item.entityRegistration || {};
+    const name = reg.legalBusinessName || '—';
+    const status = reg.registrationStatus === 'A' ? 'Active' : reg.registrationStatus || '—';
+    html += `<div class="opp-card" onclick="toggleCard('ec_${idx}', this)">
+      <div class="opp-card-top">
+        <span class="opp-badge" style="background:${status==='Active'?'#00e67622':'#ff3d5722'};color:${status==='Active'?'var(--green)':'var(--red)'};border-color:${status==='Active'?'#00e67644':'#ff3d5744'}">${escHtml(status)}</span>
+      </div>
+      <div class="opp-card-title">${escHtml(name)}</div>
+      <div class="opp-card-meta">
+        <span>🔑 UEI: ${escHtml(reg.ueiSAM||'—')}</span>
+        <span>🏷 CAGE: ${escHtml(reg.cageCode||'—')}</span>
+      </div>
+      <div class="opp-card-body" id="ec_${idx}">
+        <div class="opp-detail-grid">
+          <div><span class="opp-detail-lbl">Expiry</span><span class="opp-detail-val">${escHtml(fmtDate(reg.registrationExpirationDate))}</span></div>
+        </div>
+      </div>
+    </div>`;
+  });
+  html += '</div>';
+  return html;
+}
+
+function renderExclusionCards(data) {
+  const items = data.exclusionData || [];
+  let html = `<div class="pc-stats">
+    <div class="pc-stat"><div class="pc-stat-val" style="color:var(--red)">${(data.totalRecords||0).toLocaleString()}</div><div class="pc-stat-lbl">Total Exclusions</div></div>
+    <div class="pc-stat"><div class="pc-stat-val">${items.length}</div><div class="pc-stat-lbl">Showing</div></div>
+  </div><div class="pc-grid">`;
+  items.forEach((item, idx) => {
+    const name = item.entityRegistration?.legalBusinessName || '—';
+    const type = item.exclusionDetails?.exclusionType || '—';
+    html += `<div class="opp-card" onclick="toggleCard('xc_${idx}', this)" style="border-color:rgba(255,61,87,0.3)">
+      <div class="opp-card-top">
+        <span class="opp-badge" style="background:#ff3d5722;color:var(--red);border-color:#ff3d5744">${escHtml(type)}</span>
+      </div>
+      <div class="opp-card-title">${escHtml(name)}</div>
+      <div class="opp-card-meta">
+        <span>CAGE: ${escHtml(item.entityRegistration?.cageCode||'—')}</span>
+        <span>UEI: ${escHtml(item.entityRegistration?.ueiSAM||'—')}</span>
+      </div>
+      <div class="opp-card-body" id="xc_${idx}"></div>
+    </div>`;
+  });
+  html += '</div>';
+  if (!items.length) html += `<div style="padding:40px;text-align:center;color:var(--green);font-family:var(--mono);font-size:13px">✓ No exclusions found</div>`;
+  return html;
+}
+
+function toggleCard(id, card) {
+  const body = document.getElementById(id);
+  if (!body) return;
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open');
+  card.classList.toggle('expanded');
+}
+
+// Summarizers
+function summarizeOpportunities(data) {
+  const total = data.totalRecords || data.totalCount || (data.opportunitiesData ? data.opportunitiesData.length : 0);
+  const items = data.opportunitiesData || data.data || [];
+  let html = `<div class="summary-cards">
+    <div class="summary-card"><div class="summary-card-label">Total Matches</div><div class="summary-card-value">${total?.toLocaleString() || '—'}</div></div>
+    <div class="summary-card"><div class="summary-card-label">Returned</div><div class="summary-card-value">${items.length}</div></div>
+  </div><div class="result-list">`;
+  items.forEach((item, i) => {
+    const title = item.title || item.solicitationNumber || 'Untitled';
+    const agency = item.organizationName || item.fullParentPathName || '—';
+    const posted = item.postedDate || '—';
+    const type = item.type || '—';
+    const id = `ri_${i}`;
+    html += `<div class="result-item">
+      <div class="result-item-header" onclick="toggleItem('${id}')">
+        <div class="result-item-title">${escHtml(title)}</div>
+        <div class="result-item-meta">${escHtml(type)} • ${escHtml(posted)}</div>
+        <span class="chevron" id="chev_${id}">▾</span>
+      </div>
+      <div class="result-item-body" id="${id}">
+        <strong>Agency:</strong> ${escHtml(agency)}<br>
+        <strong>Notice ID:</strong> ${escHtml(item.noticeId || '—')}<br>
+        <strong>Response Deadline:</strong> ${escHtml(item.responseDeadLine || '—')}<br>
+        <strong>Set Aside:</strong> ${escHtml(item.typeOfSetAsideDescription || 'None')}<br>
+        <strong>NAICS:</strong> ${escHtml(item.naicsCode || '—')}
+        ${item.uiLink ? `<br><a href="${item.uiLink}" target="_blank" style="color:var(--accent)">View on SAM.gov ↗</a>` : ''}
+      </div>
+    </div>`;
+  });
+  html += '</div>';
+  if (!items.length) html += `<div class="placeholder"><div class="placeholder-text">No results returned.<br>Try adjusting your parameters.</div></div>`;
+  return html;
+}
+
+function summarizeEntities(data) {
+  const total = data.totalRecords || 0;
+  const items = data.entityData || [];
+  let html = `<div class="summary-cards">
+    <div class="summary-card"><div class="summary-card-label">Total Matches</div><div class="summary-card-value">${total.toLocaleString()}</div></div>
+    <div class="summary-card"><div class="summary-card-label">Returned</div><div class="summary-card-value">${items.length}</div></div>
+  </div><div class="result-list">`;
+  items.forEach((item, i) => {
+    const reg = item.entityRegistration || {};
+    const core = item.coreData || {};
+    const name = reg.legalBusinessName || '—';
+    const uei = reg.ueiSAM || '—';
+    const cage = reg.cageCode || '—';
+    const status = reg.registrationStatus || '—';
+    const id = `ei_${i}`;
+    html += `<div class="result-item">
+      <div class="result-item-header" onclick="toggleItem('${id}')">
+        <div class="result-item-title">${escHtml(name)}</div>
+        <div class="result-item-meta">UEI: ${escHtml(uei)}</div>
+        <span class="chevron" id="chev_${id}">▾</span>
+      </div>
+      <div class="result-item-body" id="${id}">
+        <strong>CAGE Code:</strong> ${escHtml(cage)}<br>
+        <strong>Status:</strong> ${escHtml(status)}<br>
+        <strong>Registration Expiry:</strong> ${escHtml(reg.registrationExpirationDate || '—')}<br>
+        <strong>Business Type:</strong> ${escHtml((core.businessTypes?.businessTypeList?.map(b=>b.businessTypeDesc)||[]).join(', ') || '—')}
+      </div>
+    </div>`;
+  });
+  html += '</div>';
+  if (!items.length) html += `<div class="placeholder"><div class="placeholder-text">No entities returned.<br>An API key is required for entity data.</div></div>`;
+  return html;
+}
+
+function summarizeExclusions(data) {
+  const total = data.totalRecords || 0;
+  const items = data.exclusionData || [];
+  let html = `<div class="summary-cards">
+    <div class="summary-card"><div class="summary-card-label">Total Exclusions</div><div class="summary-card-value" style="color:var(--red)">${total.toLocaleString()}</div></div>
+    <div class="summary-card"><div class="summary-card-label">Returned</div><div class="summary-card-value">${items.length}</div></div>
+  </div><div class="result-list">`;
+  items.forEach((item, i) => {
+    const name = item.entityRegistration?.legalBusinessName || item.name || '—';
+    const type = item.exclusionDetails?.exclusionType || '—';
+    const active = item.exclusionDetails?.activeExclusion || '—';
+    const id = `xei_${i}`;
+    html += `<div class="result-item">
+      <div class="result-item-header" onclick="toggleItem('${id}')">
+        <div class="result-item-title">${escHtml(name)}</div>
+        <div class="result-item-meta" style="color:var(--red)">${escHtml(type)}</div>
+        <span class="chevron" id="chev_${id}">▾</span>
+      </div>
+      <div class="result-item-body" id="${id}">
+        <strong>Active:</strong> ${escHtml(String(active))}<br>
+        <strong>CAGE:</strong> ${escHtml(item.entityRegistration?.cageCode || '—')}<br>
+        <strong>UEI:</strong> ${escHtml(item.entityRegistration?.ueiSAM || '—')}
+      </div>
+    </div>`;
+  });
+  html += '</div>';
+  if (!items.length) html += `<div class="placeholder"><div class="placeholder-text">No exclusions found — good sign!</div></div>`;
+  return html;
+}
+
+function summarizeGeneric(data) {
+  const keys = Object.keys(data);
+  let html = `<div class="summary-cards">`;
+  keys.slice(0,6).forEach(k => {
+    const v = data[k];
+    const display = typeof v === 'object' ? (Array.isArray(v) ? `${v.length} items` : '{ … }') : String(v);
+    html += `<div class="summary-card"><div class="summary-card-label">${escHtml(k)}</div><div class="summary-card-value" style="font-size:14px">${escHtml(display)}</div></div>`;
+  });
+  html += '</div>';
+  return html;
+}
+
+function toggleItem(id) {
+  const body = document.getElementById(id);
+  const chev = document.getElementById(`chev_${id}`);
+  body.classList.toggle('open');
+  chev.classList.toggle('open');
+}
+</script>
+
+<script>
+function toggleSidebar() {
+  const drawer = document.getElementById('sidebarDrawer')
+  const label  = document.getElementById('sidebarToggleLabel')
+  const isOpen = drawer.classList.toggle('open')
+  label.textContent = isOpen ? 'Hide Endpoints' : 'Show Endpoints'
+}
+
+</script>
+
+</body>
+</html>

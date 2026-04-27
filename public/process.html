@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Process Flow - Sentinel Federal Consulting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-3.1.1.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        sentinel: {
+                            navy: '#1A2942',
+                            blue: '#2B4A7A',
+                            red: '#9B2C2C',
+                            light: '#F8FAFC',
+                            gray: '#E2E8F0'
+                        }
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
+                        'glass-hover': '0 8px 32px 0 rgba(31, 38, 135, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1A2942;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+
+        .system-node-active {
+            animation: pulse-border 2s infinite;
+        }
+
+        @keyframes pulse-border {
+            0% { box-shadow: 0 0 0 0 rgba(43, 74, 122, 0.4); }
+            70% { box-shadow: 0 0 0 6px rgba(43, 74, 122, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(43, 74, 122, 0); }
+        }
+
+        .node-line {
+            stroke-dasharray: 4;
+            animation: dash 20s linear infinite;
+        }
+
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -1000;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen relative overflow-x-hidden selection:bg-sentinel-blue selection:text-white flex flex-col">
+
+    <!-- Ambient Background Gradients -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute top-[10%] left-[20%] w-[30%] h-[30%] rounded-full bg-blue-100/30 blur-3xl"></div>
+        <div class="absolute bottom-[20%] right-[10%] w-[40%] h-[40%] rounded-full bg-slate-200/40 blur-3xl"></div>
+    </div>
+
+    <!-- Sticky Floating Control Bar Header -->
+    <header id="header" class="fixed top-4 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
+        <div class="glass-panel w-full max-w-5xl rounded-2xl px-6 py-3 flex items-center justify-between pointer-events-auto transition-all duration-300">
+            <!-- Left Aligned Logo -->
+            <a href="index.html" style="text-decoration:none;display:flex;align-items:center"><img src="logo.png" alt="Sentinel Federal Group" style="height:38px;width:auto;display:block"></a>
+
+            <!-- Minimal Navigation -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+                <a href="dashboard.html" class="hover:text-sentinel-blue transition-colors flex items-center gap-2 relative group">
+                    <i class="fa-solid fa-desktop text-[10px]"></i> Dashboard
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sentinel-blue transition-all group-hover:w-full"></span>
+                </a>
+                <a href="capabilities.html" class="hover:text-sentinel-blue transition-colors flex items-center gap-2 relative group">
+                    <i class="fa-solid fa-layer-group text-[10px]"></i> Capabilities
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sentinel-blue transition-all group-hover:w-full"></span>
+                </a>
+                <a href="system.html" class="hover:text-sentinel-blue transition-colors flex items-center gap-2 relative group">
+                    <i class="fa-solid fa-terminal text-[10px]"></i> System
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sentinel-blue transition-all group-hover:w-full"></span>
+                </a>
+                <a href="process.html" class="text-sentinel-blue font-semibold flex items-center gap-2 relative group">
+                    <i class="fa-solid fa-diagram-project text-[10px]"></i> Process
+                    <span class="absolute -bottom-1 left-0 w-full h-0.5 bg-sentinel-blue"></span>
+                </a>
+                <a href="about.html" class="hover:text-sentinel-blue transition-colors flex items-center gap-2 relative group">
+                    <i class="fa-solid fa-shield-check text-[10px]"></i> About
+                </a>
+            </nav>
+
+            <!-- Access CTA -->
+            <div class="flex items-center gap-3">
+                <a href="/sam-tester.html" class="hidden md:flex items-center justify-center gap-2 text-sm font-medium text-sentinel-navy hover:text-sentinel-blue transition-colors px-3 py-1.5">
+                    <i class="fa-solid fa-flask text-[12px]"></i> API Tester
+                </a>
+                <a href="sam-tester.html" id="api-tester-btn" class="bg-sentinel-navy hover:bg-sentinel-blue text-white text-sm font-medium px-4 py-2 rounded-lg transition-all shadow-sm hover:shadow flex items-center gap-2" style="text-decoration:none">
+                    <i class="fa-solid fa-flask text-[11px]"></i> API Tester
+                </a>
+                <button class="md:hidden text-slate-600 p-2">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-grow flex flex-col items-center px-4 pt-28 pb-12 w-full max-w-5xl mx-auto gap-4">
+        
+        <!-- Breadcrumb / Header -->
+        <div class="w-full flex items-center justify-between mb-2">
+            <div class="flex items-center gap-2 text-xs font-medium text-slate-500">
+                <i class="fa-solid fa-diagram-project text-[10px]"></i>
+                <span class="text-sentinel-navy">Process Flow Orchestration</span>
+            </div>
+            <div class="flex items-center gap-2 text-[10px] bg-white/60 px-3 py-1 rounded-full border border-slate-200">
+                <span class="flex items-center gap-1.5 text-slate-600"><i class="fa-solid fa-bolt text-yellow-500"></i> Real-time Execution</span>
+            </div>
+        </div>
+
+        <!-- Main Interactive Diagram Container -->
+        <div class="w-full glass-panel rounded-xl border border-white/60 bg-white/80 p-4 flex flex-col gap-4 relative overflow-hidden h-[600px]">
+            
+            <!-- Top Toolbar -->
+            <div class="flex items-center justify-between bg-slate-50/50 rounded-lg p-2 border border-slate-100">
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-1 bg-white px-2 py-1 rounded border border-slate-200 text-[10px]">
+                        <span class="w-2 h-2 rounded-full bg-sentinel-blue"></span> Active
+                    </div>
+                    <div class="flex items-center gap-1 bg-white px-2 py-1 rounded border border-slate-200 text-[10px]">
+                        <span class="w-2 h-2 rounded-full bg-slate-300"></span> Pending
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-2">
+                    <button class="w-7 h-7 flex items-center justify-center bg-white border border-slate-200 rounded text-slate-500 hover:text-sentinel-blue hover:bg-blue-50 transition-colors text-xs" title="Zoom In">
+                        <i class="fa-solid fa-magnifying-glass-plus"></i>
+                    </button>
+                    <button class="w-7 h-7 flex items-center justify-center bg-white border border-slate-200 rounded text-slate-500 hover:text-sentinel-blue hover:bg-blue-50 transition-colors text-xs" title="Zoom Out">
+                        <i class="fa-solid fa-magnifying-glass-minus"></i>
+                    </button>
+                    <div class="w-px h-4 bg-slate-200 mx-1"></div>
+                    <button class="w-7 h-7 flex items-center justify-center bg-white border border-slate-200 rounded text-slate-500 hover:text-sentinel-blue hover:bg-blue-50 transition-colors text-xs" title="Reset View">
+                        <i class="fa-solid fa-compress"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Diagram Area -->
+            <div class="flex-grow relative flex items-center justify-center w-full mt-4">
+                
+                <!-- SVG Connection Lines -->
+                <svg class="absolute inset-0 w-full h-full pointer-events-none z-0" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Scan to Analyze -->
+                    <path d="M 20% 50% L 35% 50%" stroke="#CBD5E1" stroke-width="2" fill="none" />
+                    <!-- Analyze to Structure -->
+                    <path d="M 45% 50% L 60% 50%" stroke="#2B4A7A" stroke-width="2" fill="none" class="node-line" />
+                    <!-- Structure to Submit -->
+                    <path d="M 70% 50% L 85% 50%" stroke="#CBD5E1" stroke-width="2" fill="none" />
+                </svg>
+
+                <div class="w-full flex justify-between items-center relative z-10 px-8">
+                    
+                    <!-- Node 1: Scan -->
+                    <div class="flex flex-col items-center gap-3 w-1/4 cursor-pointer group">
+                        <div class="w-14 h-14 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-sm text-slate-500 group-hover:border-sentinel-blue group-hover:text-sentinel-blue transition-all">
+                            <i class="fa-solid fa-satellite-dish text-lg"></i>
+                        </div>
+                        <div class="text-center">
+                            <h4 class="text-xs font-bold text-slate-700">1. Scan</h4>
+                            <p class="text-[9px] text-slate-500 mt-0.5">Ingest SAM.gov</p>
+                        </div>
+                    </div>
+
+                    <!-- Node 2: Analyze (Active) -->
+                    <div class="flex flex-col items-center gap-3 w-1/4 cursor-pointer group relative">
+                        <div class="absolute -top-6 bg-sentinel-blue text-white text-[9px] px-2 py-0.5 rounded font-medium whitespace-nowrap">Processing...</div>
+                        <div class="w-16 h-16 rounded-xl bg-sentinel-navy border-2 border-sentinel-blue flex items-center justify-center shadow-md text-white system-node-active">
+                            <i class="fa-solid fa-microchip text-xl"></i>
+                        </div>
+                        <div class="text-center">
+                            <h4 class="text-sm font-bold text-sentinel-navy">2. Analyze</h4>
+                            <p class="text-[10px] text-sentinel-blue font-medium mt-0.5">Score Probability</p>
+                        </div>
+                    </div>
+
+                    <!-- Node 3: Structure -->
+                    <div class="flex flex-col items-center gap-3 w-1/4 cursor-pointer group">
+                        <div class="w-14 h-14 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-sm text-slate-500 group-hover:border-sentinel-blue group-hover:text-sentinel-blue transition-all">
+                            <i class="fa-solid fa-layer-group text-lg"></i>
+                        </div>
+                        <div class="text-center">
+                            <h4 class="text-xs font-bold text-slate-700">3. Structure</h4>
+                            <p class="text-[9px] text-slate-500 mt-0.5">Generate Drafts</p>
+                        </div>
+                    </div>
+
+                    <!-- Node 4: Submit -->
+                    <div class="flex flex-col items-center gap-3 w-1/4 cursor-pointer group">
+                        <div class="w-14 h-14 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-sm text-slate-500 group-hover:border-sentinel-blue group-hover:text-sentinel-blue transition-all">
+                            <i class="fa-solid fa-paper-plane text-lg"></i>
+                        </div>
+                        <div class="text-center">
+                            <h4 class="text-xs font-bold text-slate-700">4. Submit</h4>
+                            <p class="text-[9px] text-slate-500 mt-0.5">Final Review</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Detail Drawer / Panel (Focused on Step 2) -->
+            <div class="w-full bg-slate-50/80 border border-slate-200 rounded-lg p-4 mt-auto">
+                <div class="flex items-center justify-between mb-3 border-b border-slate-200 pb-2">
+                    <h3 class="text-sm font-bold text-sentinel-navy flex items-center gap-2">
+                        <i class="fa-solid fa-microchip text-sentinel-blue"></i> Step 2: Intelligence Analysis
+                    </h3>
+                    <span class="text-[10px] bg-blue-100 text-sentinel-blue px-2 py-0.5 rounded font-medium">Active Node</span>
+                </div>
+                
+                <div class="grid grid-cols-3 gap-4">
+                    <!-- Inputs -->
+                    <div class="flex flex-col gap-2">
+                        <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Inputs</span>
+                        <div class="bg-white p-2 rounded border border-slate-100 text-[10px] flex items-center gap-2 shadow-sm">
+                            <i class="fa-solid fa-file-lines text-slate-400"></i> Raw PWS/SOW Data
+                        </div>
+                        <div class="bg-white p-2 rounded border border-slate-100 text-[10px] flex items-center gap-2 shadow-sm">
+                            <i class="fa-solid fa-building-shield text-slate-400"></i> Agency History
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex flex-col gap-2">
+                        <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Actions</span>
+                        <div class="bg-blue-50/50 p-2 rounded border border-blue-100 text-[10px] flex items-center justify-between shadow-sm">
+                            <span class="flex items-center gap-2"><i class="fa-solid fa-brain text-sentinel-blue"></i> LLM Parsing</span>
+                            <i class="fa-solid fa-spinner fa-spin text-sentinel-blue"></i>
+                        </div>
+                        <div class="bg-white p-2 rounded border border-slate-100 text-[10px] flex items-center gap-2 shadow-sm">
+                            <i class="fa-solid fa-bullseye text-slate-400"></i> Capability Mapping
+                        </div>
+                    </div>
+
+                    <!-- Outputs -->
+                    <div class="flex flex-col gap-2">
+                        <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Outputs</span>
+                        <div class="bg-white p-2 rounded border border-slate-100 text-[10px] flex items-center justify-between shadow-sm opacity-50">
+                            <span class="flex items-center gap-2"><i class="fa-solid fa-chart-pie text-slate-400"></i> Win Probability Score</span>
+                        </div>
+                        <div class="bg-white p-2 rounded border border-slate-100 text-[10px] flex items-center justify-between shadow-sm opacity-50">
+                            <span class="flex items-center gap-2"><i class="fa-solid fa-list-check text-slate-400"></i> Compliance Matrix</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer id="footer" class="w-full py-6 border-t border-slate-200/50 bg-white/50 backdrop-blur-md mt-auto z-20">
+        <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <a href="index.html"><img src="logo.png" alt="Sentinel Federal Group" style="height:28px;width:auto;opacity:0.6;transition:opacity 0.2s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.6"></a>
+                <span class="text-slate-400 text-xs">&copy; 2026 Sentinel Federal Group. All rights reserved.</span>
+            </div>
+            <div class="flex items-center gap-4 text-xs font-medium text-slate-500">
+                <a href="legal.html#privacy" class="hover:text-sentinel-navy transition-colors">Privacy</a>
+                <a href="legal.html#terms" class="hover:text-sentinel-navy transition-colors">Terms</a>
+                <a href="legal.html#compliance" class="hover:text-sentinel-navy transition-colors">Compliance</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="sentinel-motion.js"></script>
+</body>
+</html>
